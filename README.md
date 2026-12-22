@@ -1,4 +1,4 @@
-<h1><img src="docs/banner.png" alt="BlueMarkdown" width="100%"></h1>
+<h1><img src="docs/banner.png" alt="BlueMarkdown, created with love by the BlueDopamine team" width="100%"></h1>
 
 A light, fast Markdown viewer for macOS, Ubuntu and Windows.
 
