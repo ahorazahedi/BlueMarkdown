@@ -1,7 +1,7 @@
 node_modules/
 dist/
 target/
-gen/schemas/
+src-tauri/gen/schemas/
 .DS_Store
 *.log
 release/
