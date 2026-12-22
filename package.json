@@ -1,0 +1,33 @@
+{
+  "name": "bluemarkdown",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "dompurify": "^3.5.2",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "markdown-it": "^15.2.0",
+    "markdown-it-footnote": "^4.1.0",
+    "mermaid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/markdown-it-footnote": "^3.0.4",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,47 @@
+[package]
+name = "bluemarkdown"
+version = "0.1.0"
+description = "A light, fast Markdown viewer"
+license = "MIT"
+edition = "2021"
+
+[lib]
+name = "bluemarkdown_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+notify = "8"
+ignore = "0.4"
+# The system TLS library keeps the app small.
+ureq = { version = "3", default-features = false, features = ["native-tls", "gzip"] }
+dunce = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = { version = "0.3", features = ["NSPrintInfo", "NSPrintOperation", "NSView", "NSWindow", "NSResponder"] }
+objc2-web-kit = { version = "0.3", features = ["WKWebView", "objc2-app-kit"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = "3.1"
+gtk = "0.19"
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = "0.62"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
