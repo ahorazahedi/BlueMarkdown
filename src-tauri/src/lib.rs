@@ -267,7 +267,8 @@ mod tests {
     fn parses_arguments() {
         let args: Vec<String> = ["app", "a.md", "-psn_0_1", "--pdf", "o.pdf", "/x/b.md"].map(String::from).into();
         let (paths, pdf) = parse_args(&args, Path::new("/w"));
-        assert_eq!(paths, ["/w/a.md", "/x/b.md"]);
-        assert_eq!(pdf.as_deref(), Some("/w/o.pdf"));
+        // Windows joins with a backslash. Comparing as paths accepts both separators.
+        assert_eq!(paths.iter().map(Path::new).collect::<Vec<_>>(), [Path::new("/w/a.md"), Path::new("/x/b.md")]);
+        assert_eq!(pdf.as_deref().map(Path::new), Some(Path::new("/w/o.pdf")));
     }
 }
